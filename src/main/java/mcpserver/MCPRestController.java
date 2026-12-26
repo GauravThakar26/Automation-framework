@@ -103,14 +103,6 @@ public class MCPRestController {
 	// Test summary
 	@GetMapping("/get-summary")
 	public Map<String, Object> getSummary() {
-
-		Map<String, Object> summary = new HashMap<>();
-
-		summary.put("total", 12);
-		summary.put("passed", 10);
-		summary.put("failed", 2);
-		summary.put("skipped", 0);
-
-		return summary;
+		return executionService.getSummary();
 	}
 }

@@ -29,6 +29,11 @@ public class TestNGExecutor {
 
         testng.run();
 
+        if (testng.hasFailure()) {
+            throw new TestNGExecutionException(
+                    "Test suite failed: " + suitePath);
+        }
+
         return "Suite executed: " + suitePath;
     }
 
@@ -153,5 +158,11 @@ public class TestNGExecutor {
     public String getLatestExtentReport() {
 
         return ExtentReportManager.getReportFilePath();
+    }
+
+    public static class TestNGExecutionException extends RuntimeException {
+        public TestNGExecutionException(String message) {
+            super(message);
+        }
     }
 }

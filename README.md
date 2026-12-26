@@ -1,87 +1,211 @@
-# Selenium Java TestNG Framework (Page Object Model)
+# Razorsign Selenium Automation
 
-This is a hybrid test automation framework built using **Selenium WebDriver**, **Java**, **TestNG**, and **Maven**.
+Java and TestNG automation framework for the Razorsign QA website. It uses
+Selenium WebDriver, the Page Object Model, Apache POI data-driven tests,
+ExtentReports, Spring Boot, and a browser-based execution dashboard.
 
-It follows the **Page Object Model (POM)** design pattern and supports **data-driven testing** using Excel. 
+## What is included
 
-Test execution reports are generated using **ExtentReports**.
+- Selenium WebDriver automation with Chrome or Edge
+- TestNG smoke and regression suites
+- Page Object Model classes for login, dashboard, requests, lists, contracts,
+  and e-signature flows
+- Excel-based test data through Apache POI
+- Extent HTML reports and screenshots on failure
+- Spring Boot MCP-style REST integration for test discovery and execution
+- Web dashboard for selecting tests, running suites, monitoring progress,
+  viewing history, and opening reports
+- GitHub Actions build validation
 
+## Project structure
 
-## ✅ Features
+```text
+src/main/java/
+  base/         Shared Selenium setup and test helpers
+  driver/       Thread-local WebDriver management
+  listeners/    TestNG and ExtentReports listeners
+  mcpserver/    Spring Boot MCP REST and execution services
+  pages/        Page Object Model classes
+  utils/        Configuration, Excel, wait, report, and execution utilities
 
-- Page Object Model (POM) Design Pattern
-- Data-Driven Testing using Excel (Apache POI)
-- TestNG Grouping (e.g., Smoke Tests, Regression Tests)
-- Dynamic Wait Utilities (Explicit & Fluent Waits)
-- ExtentReports Integration
-- Git Version Control
+src/main/resources/
+  application.properties
+  static/index.html
+  static/css/style.css
+  static/js/dashboard.js
 
+src/test/java/tests/
+  TestNG browser test classes
 
-## 📁 Folder Structure
+src/test/resources/
+  config.properties
+  testng.xml
+  testng-smoke.xml
+  testng-regression.xml
+  TestData1.xls
+  TestData5.xls
 
-`src/main/java`
+TestData/
+  Service Provider Agreement SA.docx
+```
 
-   ├── `base` 			    # Base test class
-   
-   ├── `driver`   		# Driver manager
+## Prerequisites
 
-   ├── `listeners`    	# ExtentReports and TestNG listeners
+- JDK 17 or newer
+- Maven
+- Chrome or Edge browser
+- Access to the Razorsign QA environment
+- A valid QA username and password
+- The test data files listed above
 
-   ├── `pages`			# Page Object Model (POM) classes
+## Configuration
 
-   ├── `utils`        	# Utility classes (e.g., ExcelReader, Waits)
-   
-   
-   
-`src/test/java`
-   
-   ├── `tests` 			# Test classes
-   
-   
-   
-`src/test/resources`
+The application URL and browser are configured in
+[config.properties](src/test/resources/config.properties):
 
-   ├── `config` 			# Config.properties file
-   
-   ├── `test-data` 		# test data excels
-   
-   
-   
+```properties
+baseUrl=https://demorazorsign.practiceleague.com
+browser=chrome
+headless=false
+```
 
-`testng.xml` 			# TestNG suite configuration
+Credentials are not stored in the repository. Set them as environment variables
+before running tests:
 
-`pom.xml`			        # Maven dependencies file
+```powershell
+$env:RAZORSIGN_USERNAME = "your-test-user"
+$env:RAZORSIGN_PASSWORD = "your-test-password"
+```
 
----
+The test workbooks contain placeholders in the username and password columns.
+The framework replaces them with the environment variables at runtime.
 
-## ▶️ How to Run Tests
+The upload document is resolved from `TestData/Service Provider Agreement SA.docx`
+by default. A different directory can be supplied with:
 
-1. Open the project in your IDE (e.g., IntelliJ IDEA or Eclipse).  
-2. Right-click on `testng.xml`.  
-3. Select **Run As → TestNG Suite**.
+```powershell
+$env:JAVA_TOOL_OPTIONS = "-Dtest.data.dir=C:\path\to\TestData"
+```
 
----
+## Run tests from Maven
 
-## 🔧 Tech Stack
+Run the complete Maven TestNG suite:
 
-- Java  
-- Selenium WebDriver  
-- TestNG  
-- Maven  
-- Apache POI (Excel)  
-- ExtentReports  
+```powershell
+mvn test
+```
 
----
+The Surefire configuration uses
+[testng.xml](src/test/resources/testng.xml).
 
-## 📌 Prerequisites
+Build and compile without running browser tests:
 
-- JDK 8 or above  
-- Maven installed and configured  
-- Supported IDE (IntelliJ, Eclipse, etc.)
+```powershell
+mvn clean package -DskipTests
+```
 
----
+## Run tests from the UI website
 
+The Spring Boot application serves a browser dashboard at
+`http://localhost:8080`.
 
-## 🙋‍♂️ Author
+Start the server:
 
-Developed by Gaurav Thakar – contributions and suggestions welcome!
+```powershell
+$env:RAZORSIGN_USERNAME = "your-test-user"
+$env:RAZORSIGN_PASSWORD = "your-test-password"
+
+mvn org.springframework.boot:spring-boot-maven-plugin:3.2.0:run
+```
+
+Open:
+
+```text
+http://localhost:8080
+```
+
+The dashboard supports:
+
+- Individual TestNG method selection
+- Smoke or regression suite selection
+- Configurable parallel thread count
+- Real-time execution status and progress
+- Passed, failed, and skipped counters
+- In-session execution history
+- Extent HTML report access
+
+The server must remain running while tests are executed from the dashboard.
+
+## MCP-style REST integration
+
+The UI uses REST endpoints under `/mcp`. They can also be called directly by
+HTTP clients.
+
+| Method | Endpoint | Purpose |
+
+| GET | `/mcp/hello` | Health check |
+| GET | `/mcp/get-test-cases` | Load available test classes and methods |
+| POST | `/mcp/run-selected` | Start selected test methods |
+| POST | `/mcp/run-suite?suiteName=testng-smoke.xml` | Start a smoke suite |
+| POST | `/mcp/run-suite?suiteName=testng-regression.xml` | Start a regression suite |
+| GET | `/mcp/execution/{runId}` | Read execution status |
+| GET | `/mcp/history` | Read current-session execution history |
+| GET | `/mcp/get-summary` | Read aggregate execution counters |
+| GET | `/mcp/get-report` | Get the latest report URL |
+| GET | `/reports/latest` | Open the latest Extent HTML report |
+
+Example selected-test request:
+
+```json
+{
+  "tests": [
+    {
+      "className": "tests.LoginTestDemo",
+      "methodName": "testValidLoginLogout"
+    }
+  ],
+  "threadCount": 1
+}
+```
+
+Example request:
+
+```powershell
+Invoke-RestMethod `
+  -Method Post `
+  -Uri "http://localhost:8080/mcp/run-selected" `
+  -ContentType "application/json" `
+  -Body '{"tests":[{"className":"tests.LoginTestDemo","methodName":"testValidLoginLogout"}],"threadCount":1}'
+```
+
+The API accepts only suites explicitly allowed by the server:
+`testng-smoke.xml` and `testng-regression.xml`.
+
+## Reports
+
+ExtentReports are generated during test execution. The dashboard's
+**Open Report** button opens `/reports/latest`.
+
+The report is available only after a test run creates it. Test output and
+generated reports are intentionally excluded from Git.
+
+## GitHub Actions
+
+[ci.yml](.github/workflows/ci.yml) runs on pushes and pull requests. It:
+
+- Uses JDK 17
+- Restores Maven dependencies
+- Compiles main and test sources
+- Creates the Maven package
+- Skips live browser tests because QA credentials are not stored in CI
+
+## Security and Git
+
+- Never commit QA usernames or passwords.
+- Rotate credentials if they were previously committed.
+- Remove exposed credentials from Git history when necessary.
+- Keep generated reports, screenshots, logs, and local IDE files out of Git.
+
+## Author
+
+Developed by Gaurav Thakar.

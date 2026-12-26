@@ -13,6 +13,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import utils.TestDataUtil;
 import utils.WaitUtils;
 import driver.DriverManager;
 
@@ -763,8 +764,7 @@ public class RequestDetailsPage {
 				uploadInput);
 
 		// Upload the file
-		uploadInput.sendKeys(
-				"D:\\Gaurav_Thakar\\Backup automationProject\\11-09-2025 backup\\Razorsign\\TestData\\Service Provider Agreement SA.docx");
+		uploadInput.sendKeys(TestDataUtil.getDocumentPath());
 		System.out.println("File upload triggered.");
 
 		WebElement descriptionField = getDriver().findElement(description);
@@ -817,8 +817,7 @@ public class RequestDetailsPage {
 				uploadInput);
 
 		// Upload the file
-		uploadInput.sendKeys(
-				"D:\\Gaurav_Thakar\\Automation Backup folders\\04-02-2026 backup\\Razorsign\\TestData\\Service Provider Agreement SA.docx");
+		uploadInput.sendKeys(TestDataUtil.getDocumentPath());
 		System.out.println("Supporting document upload triggered.");
 		WaitUtils.fluentWaitForVisibility(getDriver(), documentsaveBtn);
 

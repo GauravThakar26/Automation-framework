@@ -242,7 +242,7 @@ public class RequestDetailsTest extends BaseTest {
 		TabSwitchUtility.switchToNewTabAndWaitForElement(driver, locator, true);
 
 		// Fill and submit eSign
-		eSignPage.enterSignatoryDetails("Gaurav Thakar", "**************************");
+		eSignPage.enterSignatoryDetails("Gaurav Thakar", username);
 		eSignPage.clickSendForSignature();
 
 		// After clicking OK, tab closes and app returns to original tab

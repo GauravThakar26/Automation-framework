@@ -2,6 +2,7 @@ package pages;
 
 import org.openqa.selenium.*;
 import utils.DropdownUtils;
+import utils.TestDataUtil;
 import utils.WaitUtils;
 import driver.DriverManager;
 
@@ -75,8 +76,7 @@ public class RequestCreationPage {
 		nonStandardToggle.click();
 
 		WebElement firstFileInput = getDriver().findElement(documentUpload);
-		firstFileInput.sendKeys(
-				"D:\\Gaurav_Thakar\\Automation Backup folders\\04-02-2026 backup\\Razorsign\\TestData\\Service Provider Agreement SA.docx");
+		firstFileInput.sendKeys(TestDataUtil.getDocumentPath());
 
 		WaitUtils.fluentWaitForVisibility(getDriver(), FileUploadSuccessfullOkBtn);
 		getDriver().findElement(FileUploadSuccessfullOkBtn).click();

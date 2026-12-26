@@ -87,14 +87,16 @@ public class TestExecutionService {
 
                 state.put(
                         "message",
-                        "Execution completed successfully"
+                        failed > 0
+                                ? "Execution completed with failures"
+                                : "Execution completed successfully"
                 );
 
-            } catch (Throwable e) {
+            } catch (RuntimeException e) {
+                boolean failed = e instanceof
+                        TestNGExecutor.TestNGExecutionException;
 
-                e.printStackTrace();
-
-                state.put("status", "ERROR");
+                state.put("status", failed ? "FAILED" : "ERROR");
                 state.put(
                         "message",
                         e.getMessage() == null
@@ -146,11 +148,11 @@ public class TestExecutionService {
                 state.put("status", "COMPLETED");
                 state.put("message", result);
 
-            } catch (Throwable e) {
+            } catch (RuntimeException e) {
+                boolean failed = e instanceof
+                        TestNGExecutor.TestNGExecutionException;
 
-                e.printStackTrace();
-
-                state.put("status", "ERROR");
+                state.put("status", failed ? "FAILED" : "ERROR");
                 state.put(
                         "message",
                         e.getMessage() == null
@@ -203,6 +205,28 @@ public class TestExecutionService {
         }
 
         return history;
+    }
+
+    public Map<String, Object> getSummary() {
+        int total = 0;
+        int passed = 0;
+        int failed = 0;
+        int skipped = 0;
+
+        for (Map<String, Object> state : executions.values()) {
+            total += getCount(state, "total");
+            passed += getCount(state, "passed");
+            failed += getCount(state, "failed");
+            skipped += getCount(state, "skipped");
+        }
+
+        Map<String, Object> summary = new LinkedHashMap<>();
+        summary.put("total", total);
+        summary.put("passed", passed);
+        summary.put("failed", failed);
+        summary.put("skipped", skipped);
+        summary.put("runs", executions.size());
+        return summary;
     }
 
     // Create execution state

@@ -2,7 +2,11 @@
 package mcpserver;
 
 import org.springframework.stereotype.Component;
-import java.util.*;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 
 @Component
 public class TestCatalog {
@@ -12,59 +16,49 @@ public class TestCatalog {
 
     public TestCatalog() {
 
-        // LOGIN TEST CASES
-        tests.put(
-            "tests.LoginTestDemo",
-            Arrays.asList(
+        putTests("tests.LoginTestDemo",
                 "testValidLoginLogout",
                 "testBlankUsername",
                 "testBlankPassword",
                 "testInvalidUsername",
-                "testInvalidPassword"
-            )
-        );
+                "testInvalidPassword");
 
-        // REQUEST CREATION TEST CASES
-        tests.put(
-            "tests.RequestCreationPageTest",
-            Arrays.asList(
+        putTests("tests.DashboardTest",
+                "testCreateRequestNavigationFromDashboard",
+                "testforFailedTestcase",
+                "testDashboardCount");
+
+        putTests("tests.RequestCreationPageTest",
                 "testforrequestCreationwithTemplate",
-                "testforrequestCreationwithThirdParty"
-            )
-        );
-        
-        tests.put(
-                "tests.ListPageTest",
-                Arrays.asList(
-                    "testDescendingOrderOnListPage",
-                    "testDescendingOrderOnListPage"
-                )
-            );
-        tests.put(
-                "tests.RequestDetailsTest",
-                Arrays.asList(
-                    "testSaveQuestionnaire",
-                    "testrequestDetailsSummary",
-                    "deleteVersion",
-                    "testLockUnlockVersion",
-                    "testcloseRequest",
-                    "testreopenRequest",
-                    "testapproveRequest",
-                    "testsignRecallTest",
-                    "testconditionalApproval",
-                    "teststageAdd",
-                    "teststageUpdate",
-                    "teststageDelete",
-                    "testgeneralDocument",
-                    "testAddSupportingDocument",
-                    "testViewSupportingDocument",
-                    "testDeleteSupportingDocument"
+                "testforrequestCreationwithThirdParty");
 
-                )
-            );
-        
-        
-        
+        putTests("tests.ListPageTest",
+                "testDescendingOrderOnListPage");
+
+        putTests("tests.RequestDetailsTest",
+                "testSaveQuestionnaire",
+                "testrequestDetailsSummary",
+                "deleteVersion",
+                "testLockUnlockVersion",
+                "testcloseRequest",
+                "testreopenRequest",
+                "testapproveRequest",
+                "testsignRecallTest",
+                "testconditionalApproval",
+                "teststageAdd",
+                "teststageUpdate",
+                "teststageDelete",
+                "testgeneralDocument",
+                "testAddSupportingDocument",
+                "testViewSupportingDocument",
+                "testDeleteSupportingDocument");
+
+        putTests("tests.ContractCreationTest",
+                "testcreateContract");
+    }
+
+    private void putTests(String className, String... methodNames) {
+        tests.put(className, Arrays.asList(methodNames));
     }
 
     public Map<String, List<String>> getAllTests() {
