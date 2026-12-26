@@ -1,38 +1,37 @@
- # Ignore Eclipse-specific files
+# Eclipse
 .classpath
 .project
 .settings/
-.properties
-.xls
-# Ignore Maven target folder
-target/
- 
-# Ignore TestNG output
-test-output
-surefire-reports/
- 
-# Ignore logs and screenshots
-*.log
-screenshots/
 
-# Ignore local test assets not used by the automation suite
+# Maven
+ target/
+surefire-reports/
+
+# TestNG
+/test-output/
+/screenshots/
+*.log
+
+# Local test assets
 TestData/*
- 
-# Ignore OS-generated files
-.DS_Store
-Thumbs.db
- 
-# Ignore IntelliJ IDEA project files
+
+# IDE and OS files
 .idea/
 *.iml
- 
-# Ignore Extent Report outputs
-*.html
-*.xml
-!pom.xml
-!testng.xml
- 
-# Ignore temporary files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Generated reports
+/reports/
+/extent-reports/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+
+# Temporary files
 *.tmp
 *.bak
 *.swp
