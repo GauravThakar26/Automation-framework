@@ -29,17 +29,12 @@ The framework follows the **Page Object Model (POM)** design pattern and support
 
 ```mermaid
 flowchart TD
-    A["QA Engineer"] --> B["Web Execution Dashboard"]
-    B --> C["Spring Boot REST API"]
-    C --> D["TestNG Execution Engine"]
-    D --> E["Selenium WebDriver"]
-    E --> F["Web Application"]
-
-    G["Excel Test Data"] --> D
-    D --> H["ExtentReports"]
-    H --> B
-
-    I["GitHub Actions"] --> J["Maven Build Validation"]
+    A["QA Engineer"] --> B["Web Dashboard"]
+    B --> C["Run Automated Tests"]
+    C --> D["Selenium Executes Tests"]
+    D --> E["Web Application"]
+    E --> F["Test Results"]
+    F --> G["HTML Reports"]
 ```
 
 ## 📂 Project Structure
