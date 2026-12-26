@@ -17,7 +17,6 @@ screenshots/
 
 # Ignore local test assets not used by the automation suite
 TestData/*
-!TestData/Service Provider Agreement SA.docx
  
 # Ignore OS-generated files
 .DS_Store
