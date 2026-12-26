@@ -33,6 +33,11 @@ Thumbs.db
 !.env.example
 
 # Temporary files
+*.html
+*.xml
+!pom.xml
+!testng.xml
+!src/main/resources/static/index.html
 *.tmp
 *.bak
 *.swp
